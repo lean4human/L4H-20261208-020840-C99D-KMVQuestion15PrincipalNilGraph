@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be any field, and let $A$ be a $K$-vector space with a bilinear multiplication and a natural (Hamel) basis $B=(e_i)_{i\\in I}$ of arbitrary cardinality such that $e_i e_j=0$ for $i\\ne j$.",
+      "id": "field-hamel-basis",
+      "lean_fragment": "∀ (K : Type u) (V : Type v) (ι : Type w)\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (b : Module.Basis ι K V),\n    (∀ i j, i ≠ j → μ (b i) (b j) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p_1(x)=x$ and $p_{r+1}(x)=p_r(x)x$ for $r\\ge 1$.",
+      "id": "principal-powers",
+      "lean_fragment": "(fun y => μ y x)^[n] x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $e_i^2=\\sum_j a_{ij}e_j$. The directed graph $\\Gamma(A,B)$ has an arrow $i\\to j$ exactly when $a_{ij}\\ne 0$.",
+      "id": "graph",
+      "lean_fragment": "b.repr (μ (b i) (b i)) j ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute the proposed characterization: $A$ is nil with respect to the principal powers (for every $x\\in A$ there is an integer $r\\ge1$ with $p_r(x)=0$) if and only if $\\Gamma(A,B)$ has no directed cycle, including loops.",
+      "id": "principal-nil-acyclic",
+      "lean_fragment": "((∀ x, ∃ n, Q15.principalIter μ x n = 0) ↔ Q15.Acyclic (Q15.edge μ b))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dcd6355d2b7b8a394d6d35bcaf945fe3683787c5",
+  "reading": {
+    "en": {
+      "contribution": "Elementwise principal nilness is equivalent to absence of finite directed cycles. Finite support bounds the length of a walk produced by a fixed element; a shortest cycle gives a nonnil element over any field.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel pose Question 15 in arXiv:2610.22248v1. Theorem 5 credits [30, 36, 48] for finite dimension, with the shortest-cycle argument in Elduque and Labra Theorem 3.4. The full arbitrary-dimensional principal result is recorded in the pinned trureturing source and Blueprint.",
+      "motivation": "A graph criterion for principal nilness extends the finite-dimensional evolution-algebra criterion to arbitrary Hamel bases.",
+      "statement": "Let $K$ be any field, and let $A$ be a $K$-vector space with a bilinear multiplication and a natural (Hamel) basis $B=(e_i)_{i\\in I}$ of arbitrary cardinality such that $e_i e_j=0$ for $i\\ne j$. Write $p_1(x)=x$ and $p_{r+1}(x)=p_r(x)x$ for $r\\ge 1$. Write $e_i^2=\\sum_j a_{ij}e_j$. The directed graph $\\Gamma(A,B)$ has an arrow $i\\to j$ exactly when $a_{ij}\\ne 0$. Prove or refute the proposed characterization: $A$ is nil with respect to the principal powers (for every $x\\in A$ there is an integer $r\\ge1$ with $p_r(x)=0$) if and only if $\\Gamma(A,B)$ has no directed cycle, including loops.",
+      "title": "KMV Question 15(a): Graph characterization of principal nil evolution algebras"
+    },
+    "zh": {
+      "contribution": "逐元主幂零性等价于不存在有限有向环。固定元素的有限支撑限制相应游走的长度，最短有向环给出任意域上的非 nil 元素。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González、Antonio Viruel 在 arXiv:2610.22248v1 提出第15问。原文定理5归功于文献[30, 36, 48]的有限维判据，其中 Elduque 与 Labra 的定理3.4使用最短有向环。任意维主幂零性结论见固定版本 trureturing 的 Lean 声明与 Blueprint。",
+      "motivation": "将有限维演化代数的主幂零性图判据推广至任意维的自然 Hamel 基。",
+      "statement": "设 $K$ 为任意域，$A$ 为带双线性乘法的 $K$-向量空间，具有任意基数的自然 Hamel 基 $B=(e_i)_{i\\in I}$，满足 $i\\ne j$ 时 $e_ie_j=0$。定义主幂（principal powers）$p_1(x)=x$，且对 $r\\ge 1$ 有 $p_{r+1}(x)=p_r(x)x$。 写 $e_i^2=\\sum_j a_{ij}e_j$。有向图 $\\Gamma(A,B)$ 在且仅在 $a_{ij}\\ne0$ 时有箭头 $i\\to j$。证明或否证以下刻画：$A$ 关于主幂为 nil（对每个 $x\\in A$ 存在整数 $r\\ge1$ 使 $p_r(x)=0$）当且仅当 $\\Gamma(A,B)$ 不含有向环（包括自环）。",
+      "title": "Kaygorodov、Martín González、Viruel 第15问（一）演化代数主幂零性的图刻画"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020840-C99D-KMVQuestion15PrincipalNilGraph",
+  "review_scope": {
+    "boundary_cases": "Zero space, zero multiplication, loops, finite fields, arbitrary infinite basis cardinality and infinite acyclic directed paths.",
+    "correspondence": {
+      "conclusion": "The proposed answer to the first question is principal nilness if and only if the natural-basis graph has no directed cycle, including loops.",
+      "correspondence": "The English and Chinese statements agree with each other and with the Lean definitions and universal telescope. The fixed upstream theorem has the same hypotheses and definitionally equal graph, path and iterate definitions.",
+      "definitions": "The source graph has exactly the edges defined by square coefficients. Principal powers use repeated multiplication by the fixed element, with Lean iterate shifted by one. Positive closed finite walks and directed cycles are equivalent obstructions.",
+      "hypotheses": "The paper defines evolution algebras over fields with natural algebraic bases in §1.1. The off-diagonal zero product assumption and bilinearity encode precisely that class. Hamel finite support and unrestricted index type give arbitrary dimension.",
+      "reviewer": "site-review-d9Smfn9STrcEYkci0XZHL96TqBm0bJrZlKQAVGomW_U",
+      "scope": "The source discusses finite-dimensional principal equivalences in Theorem 5 and a plenary-power counterexample in Proposition 9. The first clause is a separate arbitrary-dimensional graph question. The second clause involves a common exponent, finite generation and ordinary nilpotence. The source version leaves the first clause open; the fixed repository proof supplies its full answer.",
+      "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1 (15 October 2026), §2.2.2, Question 15, first clause, printed and PDF p. 22: “Give a combinatorial characterisation of nil evolution algebras of arbitrary dimension in terms of Γ(A,B).”"
+    },
+    "dependencies": "Mathlib algebraic bases, linear maps, finitely supported coefficients and quiver paths. The pinned upstream theorem has only three standard axioms.",
+    "domains": "The paper defines evolution algebras over fields with natural algebraic bases in §1.1. The off-diagonal zero product assumption and bilinearity encode precisely that class. Hamel finite support and unrestricted index type give arbitrary dimension.",
+    "nonvacuity": "The equivalence distinguishes zero products and idempotent basis vectors. Infinite acyclic chains exhibit unbounded path lengths with elementwise principal nilness.",
+    "preparer": "site-publication-dcd6355d2b7b8a394d6d35bcaf945fe3683787c5",
+    "reviewer": "site-review-d9Smfn9STrcEYkci0XZHL96TqBm0bJrZlKQAVGomW_U",
+    "source_sha256": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733",
+    "target_digest": "1a0cd9a084050ebf41de71e5fe0f7182c4bc974c5d6d3117a4893f8a6c074839"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "§2.2.2, Question 15 (Nil versus nilpotent), first clause, printed p. 22 / PDF p. 22. Give a combinatorial characterisation of nil evolution algebras of arbitrary dimension in terms of Γ(A, B).",
+    "path": "README.md",
+    "prior_credit": "The finite-dimensional criterion in Theorem 5 is credited by the survey to [30, 36, 48]. Alberto Elduque and Alicia Labra, Evolution algebras and graphs, Theorem 3.4, give the finite-dimensional shortest-cycle argument. The repository-derived arbitrary-dimensional proof is recorded in trureturing at the pinned revision. Earlier worldwide priority is unverified.",
+    "revision": "dcd6355d2b7b8a394d6d35bcaf945fe3683787c5",
+    "sha256": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733"
+  },
+  "source_digest": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733",
+  "sources": {
+    "README.md": {
+      "sha256": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nQuestion 15, first clause, arXiv:2610.22248v1, §2.2.2, p. 22.\nDefinitions adapted from trureturing, Apache-2.0, revision\n5946c2135a8058501e3e5253290a7f766ae1443c, PrincipalNilGraph.lean.\n-/\n\nuniverse u v w\n\n/-- The arrow from i to j records a nonzero coefficient of the square of b i. -/\ndef Q15.edge {K : Type u} {V : Type v} {ι : Type w}\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (b : Module.Basis ι K V) (i j : ι) : Prop :=\n  b.repr (μ (b i) (b i)) j ≠ 0\n\n/-- A directed walk may repeat vertices. -/\ndef Q15.Walk {ι : Type w} (E : ι → ι → Prop) (n : ℕ) (a z : ι) : Prop :=\n  let _ : Quiver ι := ⟨fun a z => PLift (E a z)⟩\n  ∃ p : Quiver.Path a z, p.length = n\n\n/-- Acyclicity excludes every positive-length closed directed walk, including loops. -/\ndef Q15.Acyclic {ι : Type w} (E : ι → ι → Prop) : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ a, ¬ Q15.Walk E n a a\n\n/-- The principal power with exponent n+1; at n=0 the value is x. -/\ndef Q15.principalIter {K : Type u} {V : Type v}\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (x : V) (n : ℕ) : V :=\n  (fun y => μ y x)^[n] x\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type u) (V : Type v) (ι : Type w)\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (b : Module.Basis ι K V),\n    (∀ i j, i ≠ j → μ (b i) (b j) = 0) →\n    ((∀ x, ∃ n, Q15.principalIter μ x n = 0) ↔ Q15.Acyclic (Q15.edge μ b))\n",
+    "state": "preparing",
+    "target_digest": "1a0cd9a084050ebf41de71e5fe0f7182c4bc974c5d6d3117a4893f8a6c074839"
+  },
+  "target_id": "proposition"
+}

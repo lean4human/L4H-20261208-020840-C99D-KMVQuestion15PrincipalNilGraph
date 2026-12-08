@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty basis yields the zero vector space, and finite fields including characteristic two are allowed.",
+      "clause": "field-hamel-basis",
+      "conclusion": "The equivalence is asserted for each such natural basis of each evolution algebra over every field.",
+      "definitions": "The curried linear map is bilinear. Module.Basis is an algebraic basis: its representation lies in the finitely supported functions ι →₀ K.",
+      "dependencies": "Mathlib Field, Module, LinearMap, Module.Basis and Finsupp.",
+      "hypotheses": "Off-diagonal products vanish for all distinct indices in the specified basis; bilinearity then implies commutativity by expanding both inputs over finite supports.",
+      "nonvacuity": "A one-dimensional zero product is nil and acyclic. A nonzero idempotent basis vector has a loop and fails nilness.",
+      "quantifiers": "Three independent universes allow arbitrary field, vector space, and basis index type, including infinite cardinalities.",
+      "scope_and_credit": "Paper §1.1 p. 3 defines evolution algebras and graph, and Q15 p. 22 explicitly asks for arbitrary dimension. Hilbert completions and ring-valued examples cited in source [28,114] concern different categories.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the first power is x, so x=0 satisfies the nilness condition immediately.",
+      "clause": "principal-powers",
+      "conclusion": "Vanishing of principalIter μ x n is exactly vanishing of a positive principal power at exponent n+1.",
+      "definitions": "Iterating right multiplication by x n times on x gives p_(n+1)(x). The zero iterate is x and a successor multiplies the previous value by x.",
+      "dependencies": "Mathlib Function.iterate; upstream principalIter_succ proves the recurrence.",
+      "hypotheses": "Bilinearity suffices for each iteration. No associativity or unit is required.",
+      "nonvacuity": "For the one-dimensional multiplication e²=e, every principal power of e equals e.",
+      "quantifiers": "Each x is fixed while n ranges over the natural numbers.",
+      "scope_and_credit": "Theorem 5 p. 4 and §1.5 pp. 8–9 state the principal-power convention. Proposition 9 concerns plenary powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero diagonal square coefficient produces a loop. Zero square gives no outgoing edge.",
+      "clause": "graph",
+      "conclusion": "The graph is the source natural-basis graph with direction from the squared basis element to its nonzero coordinate.",
+      "definitions": "Coefficient of b j in the product of b i with itself is read from b.repr. Edge μ b i j is exactly its nonvanishing.",
+      "dependencies": "Module.Basis.repr and Finsupp application.",
+      "hypotheses": "The given Hamel basis gives a unique finite expansion of every square.",
+      "nonvacuity": "For e₁²=e₂ and e₂²=0, the edge 1→2 is present and there is no reverse arrow.",
+      "quantifiers": "Every ordered pair i,j of basis indices is allowed.",
+      "scope_and_credit": "Paper §1.1 p. 3 attributes this graph to Elduque and Labra [48].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length-zero walks are allowed and excluded from the acyclicity test. Loops have length one. Infinite acyclic chains can support arbitrarily long walks while every fixed finite-support x has a vanishing principal power.",
+      "clause": "principal-nil-acyclic",
+      "conclusion": "Both directions hold. A nonzero nth iterate gives a walk of n arrows whose n source vertices lie in supp(x). In an acyclic graph they are distinct, so n=card(supp(x))+1 suffices. A shortest positive closed walk has only the cyclic arrows within its vertices. The sum of its basis vectors keeps every cycle coordinate nonzero by induction via its unique predecessor.",
+      "definitions": "Q15.Walk uses Quiver.Path with PLift of the arrow relation and an exact length. Every nonempty finite closed directed walk contains a directed cycle and a cycle itself is such a walk.",
+      "dependencies": "Mathlib Quiver.Path and Finsupp. The pinned PrincipalNilGraph.principal_nil_iff_acyclic proves the exact equivalence, with independent universes.",
+      "hypotheses": "Finite support of each fixed right multiplier follows from Hamel basis, even when the index type is infinite. Over a field a product of nonzero coefficients is nonzero.",
+      "nonvacuity": "The zero product and an idempotent basis vector distinguish true and false instances. The directed-chain example distinguishes elementwise and uniform exponents.",
+      "quantifiers": "The exponent n may depend on x. Acyclicity excludes every positive length n closed walk based at any index a.",
+      "scope_and_credit": "Q15 first clause asks for a combinatorial characterization and the frozen target proposes its precise answer. Theorem 5 and Elduque–Labra Theorem 3.4 provide the finite-dimensional precursor. Pinned trureturing Blueprint Theorem 1.5 and the Lean theorem supply the arbitrary-dimensional proof. Q15 second clause asks about bounded nilness and ordinary nilpotence and belongs to the separate C99B record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55c04267e9debfbbd5de1f91ed701700ae05a35795a4e2e0cf161431f6d6dc62",
+  "repository": "lean4human/L4H-20261208-020840-C99D-KMVQuestion15PrincipalNilGraph",
+  "reviewer_operation": "site-review-d9Smfn9STrcEYkci0XZHL96TqBm0bJrZlKQAVGomW_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the fixed paper, including §1.1, Theorem 5, §1.5 Proposition 9 and the two clauses of Question 15 p. 22. The authors, arXiv version/date, DOI and first-clause locator agree with the frozen English manuscript and administrative bilingual content. The exact frozen Lean bytes match the recorded digest and the publication. The natural Hamel basis gives finite support, and a nonzero principal iterate produces a walk with source vertices in that support. Conversely the shortest cycle argument excludes cancellation in every characteristic by retaining one nonzero predecessor per cycle coordinate. I checked Elduque and Labra arXiv:1312.4685v1 Theorem 3.4 for the finite-dimensional precursor and the pinned trureturing proof and Blueprint for the full arbitrary-dimensional result. Source-year attribution preserves the survey authors and leaves earlier worldwide priority unverified. The open-question registration reflects the status in the cited version. Catalog review considered the distinct C99B Q15(b), C93A Conjecture 9 and the other evolution-algebra records. No duplicate target was found. The original source status and subsequent formalized answer are distinguished in the references. The frozen target covers the complete first clause.",
+  "source_digest": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733",
+  "target_id": "proposition"
+}
