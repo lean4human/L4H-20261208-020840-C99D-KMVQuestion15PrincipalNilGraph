@@ -24,6 +24,30 @@
           "value": "该图刻画将有限维逐元主幂零性判据推广到任意 Hamel 维数，包括存在任意长有向游走的无限图。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero space, zero multiplication, loops, finite fields, arbitrary infinite basis cardinality and infinite acyclic directed paths.",
+        "correspondence": {
+          "conclusion": "The proposed answer to the first question is principal nilness if and only if the natural-basis graph has no directed cycle, including loops.",
+          "correspondence": "The English and Chinese statements agree with each other and with the Lean definitions and universal telescope. The fixed upstream theorem has the same hypotheses and definitionally equal graph, path and iterate definitions.",
+          "definitions": "The source graph has exactly the edges defined by square coefficients. Principal powers use repeated multiplication by the fixed element, with Lean iterate shifted by one. Positive closed finite walks and directed cycles are equivalent obstructions.",
+          "hypotheses": "The paper defines evolution algebras over fields with natural algebraic bases in §1.1. The off-diagonal zero product assumption and bilinearity encode precisely that class. Hamel finite support and unrestricted index type give arbitrary dimension.",
+          "reviewer": "site-review-d9Smfn9STrcEYkci0XZHL96TqBm0bJrZlKQAVGomW_U",
+          "scope": "The source discusses finite-dimensional principal equivalences in Theorem 5 and a plenary-power counterexample in Proposition 9. The first clause is a separate arbitrary-dimensional graph question. The second clause involves a common exponent, finite generation and ordinary nilpotence. The source version leaves the first clause open; the fixed repository proof supplies its full answer.",
+          "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1 (15 October 2026), §2.2.2, Question 15, first clause, printed and PDF p. 22: “Give a combinatorial characterisation of nil evolution algebras of arbitrary dimension in terms of Γ(A,B).”"
+        },
+        "dependencies": "Mathlib algebraic bases, linear maps, finitely supported coefficients and quiver paths. The pinned upstream theorem has only three standard axioms.",
+        "domains": "The paper defines evolution algebras over fields with natural algebraic bases in §1.1. The off-diagonal zero product assumption and bilinearity encode precisely that class. Hamel finite support and unrestricted index type give arbitrary dimension.",
+        "evidence": {
+          "audit_sha256": "68a648e5a5de76752a9ff7ff18cec835809b0d780c04c2bdd3d1f76ddb8f17c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55c04267e9debfbbd5de1f91ed701700ae05a35795a4e2e0cf161431f6d6dc62"
+        },
+        "nonvacuity": "The equivalence distinguishes zero products and idempotent basis vectors. Infinite acyclic chains exhibit unbounded path lengths with elementwise principal nilness.",
+        "preparer": "site-publication-dcd6355d2b7b8a394d6d35bcaf945fe3683787c5",
+        "reviewer": "site-review-d9Smfn9STrcEYkci0XZHL96TqBm0bJrZlKQAVGomW_U",
+        "source_sha256": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733",
+        "target_digest": "1a0cd9a084050ebf41de71e5fe0f7182c4bc974c5d6d3117a4893f8a6c074839"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "dcd6355d2b7b8a394d6d35bcaf945fe3683787c5",
         "sha256": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a0cd9a084050ebf41de71e5fe0f7182c4bc974c5d6d3117a4893f8a6c074839"
     }
   }
