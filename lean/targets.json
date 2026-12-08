@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020840-C99D-KMVQuestion15PrincipalNilGraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be any field, and let $A$ be a $K$-vector space with a bilinear multiplication and a natural (Hamel) basis $B=(e_i)_{i\\in I}$ of arbitrary cardinality such that $e_i e_j=0$ for $i\\ne j$. Write $p_1(x)=x$ and $p_{r+1}(x)=p_r(x)x$ for $r\\ge 1$. Write $e_i^2=\\sum_j a_{ij}e_j$. The directed graph $\\Gamma(A,B)$ has an arrow $i\\to j$ exactly when $a_{ij}\\ne 0$. Prove or refute the proposed characterization: $A$ is nil with respect to the principal powers (for every $x\\in A$ there is an integer $r\\ge1$ with $p_r(x)=0$) if and only if $\\Gamma(A,B)$ has no directed cycle, including loops.",
+          "title": "KMV Question 15(a): Graph characterization of principal nil evolution algebras",
+          "value": "A graph criterion for elementwise principal nilness would extend the finite-dimensional criterion to arbitrary Hamel dimension, including infinite graphs with arbitrarily long directed walks."
+        },
+        "zh": {
+          "statement": "设 $K$ 为任意域，$A$ 为带双线性乘法的 $K$-向量空间，具有任意基数的自然 Hamel 基 $B=(e_i)_{i\\in I}$，满足 $i\\ne j$ 时 $e_ie_j=0$。定义主幂（principal powers）$p_1(x)=x$，且对 $r\\ge 1$ 有 $p_{r+1}(x)=p_r(x)x$。 写 $e_i^2=\\sum_j a_{ij}e_j$。有向图 $\\Gamma(A,B)$ 在且仅在 $a_{ij}\\ne0$ 时有箭头 $i\\to j$。证明或否证以下刻画：$A$ 关于主幂为 nil（对每个 $x\\in A$ 存在整数 $r\\ge1$ 使 $p_r(x)=0$）当且仅当 $\\Gamma(A,B)$ 不含有向环（包括自环）。",
+          "title": "Kaygorodov、Martín González、Viruel 第15问（一）演化代数主幂零性的图刻画",
+          "value": "该图刻画将有限维逐元主幂零性判据推广到任意 Hamel 维数，包括存在任意长有向游走的无限图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "§2.2.2, Question 15 (Nil versus nilpotent), first clause, printed p. 22 / PDF p. 22. Give a combinatorial characterisation of nil evolution algebras of arbitrary dimension in terms of Γ(A, B).",
+        "path": "README.md",
+        "prior_credit": "The finite-dimensional criterion in Theorem 5 is credited by the survey to [30, 36, 48]. Alberto Elduque and Alicia Labra, Evolution algebras and graphs, Theorem 3.4, give the finite-dimensional shortest-cycle argument. The repository-derived arbitrary-dimensional proof is recorded in trureturing at the pinned revision. Earlier worldwide priority is unverified.",
+        "revision": "dcd6355d2b7b8a394d6d35bcaf945fe3683787c5",
+        "sha256": "52ce9269342b55cbeeaa95fef850cbd029b6ecd9b3ee82269050f5bab908d733"
+      },
+      "state": "preparing",
+      "target_digest": "1a0cd9a084050ebf41de71e5fe0f7182c4bc974c5d6d3117a4893f8a6c074839"
+    }
+  }
 }
